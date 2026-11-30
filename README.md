@@ -27,6 +27,22 @@ Entwicklung einer Message Passing Komponente (MPK) in C++ als Middleware für ei
 - [Architektur](Architektur/): [Singleton- und Fassadenentwurf](Architektur/MPK-Singleton-und-Fassade.md) sowie detaillierter, vollständiger und P1-only-Use-Case-Arbeitsentwurf in Mermaid.
 - Originalquelle: `../AAA - Lesung/sekm-praktikum2026.pdf`, PDF-Seiten 1–6.
 
+## Begriffsverzeichnis
+
+| Begriff | Bedeutung |
+|---|---|
+| **MPK** | Message Passing Komponente; die Middleware für den Nachrichtenaustausch im Softwaresystem. |
+| **KID** | Kanal-ID; systemweit eindeutige symbolische Kennung eines Kanals, z. B. `sensor.temperature`. |
+| **DIR** | Design Input Requirement; eine im Praktikumsblatt festgelegte Designanforderung. |
+| **Kanal** | Verbindung mit eigener Nachrichtenwarteschlange; im Grundmodell senden mehrere Sender an genau einen Empfänger. |
+| **FIFO** | First In, First Out; Nachrichten werden in der Reihenfolge ihrer Annahme entnommen. |
+| **SlotCount / SlotLen** | Anzahl der Nachrichtenplätze einer Queue / maximale Länge eines einzelnen Platzes. |
+| **RTOS** | Echtzeitbetriebssystem (*Real-Time Operating System*), das auf dem eingebetteten Zielsystem eingesetzt wird. |
+| **NOWAIT / WAIT** | Empfang ohne Warten (Polling) / blockierender Empfang bis eine Nachricht verfügbar ist. |
+| **Singleton** | Entwurfsmuster für eine zentral zugängliche einzelne Instanz; im Projekt für die MPK gewählt. |
+| **Fassade** | Vereinfachte öffentliche Schnittstelle, die interne Komponenten und Details verbirgt. |
+| **ConnectionHandle** | Opakes Verbindungshandle, über das die MPK den rollenbeschränkten Zugriff auf einen Kanal prüft. |
+
 ## Repository-Workflow
 
 `main` ist der gemeinsame, überprüfte Stand. Direkte Änderungen auf `main` sind technisch möglich, werden aber nicht empfohlen. Änderungen an der To-do-Liste und an den übrigen Dokumenten sollen auf einem eigenen Branch vorbereitet und vor der Integration geprüft werden.

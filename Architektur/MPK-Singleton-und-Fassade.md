@@ -48,7 +48,7 @@ flowchart LR
     end
 
     subgraph MPK["MPK-Systemgrenze"]
-        Facade["MpkFacade\nSingleton + öffentliche Fassade"]
+        Facade["MpkFacade<br/>Singleton + öffentliche Fassade"]
         Registry["KID-Registry"]
         Generation["Aktive MPK-Generation"]
         ChannelA["Kanal A"]
@@ -57,7 +57,7 @@ flowchart LR
         QueueB["FIFO-Queue B"]
         Converter["Formatkonverter"]
         Logger["Protokollierung"]
-        Sync["RTOS-Synchronisation\npro Kanal"]
+        Sync["RTOS-Synchronisation<br/>pro Kanal"]
 
         Facade --> Generation
         Generation --> Registry
@@ -71,13 +71,13 @@ flowchart LR
         ChannelB -.-> Sync
     end
 
-    InitClient -->|initialize(config)| Facade
-    Sender -->|connect(KID, Sender)| Facade
-    Receiver -->|connect(KID, Empfänger)| Facade
+    InitClient -->|initialize mit Konfiguration| Facade
+    Sender -->|connect mit KID und Senderrolle| Facade
+    Receiver -->|connect mit KID und Empfängerrolle| Facade
     Facade -->|opakes Handle| Sender
     Facade -->|opakes Handle| Receiver
-    Sender -->|send(handle, Nachricht)| Facade
-    Receiver -->|receive(handle)| Facade
+    Sender -->|send mit Handle und Nachricht| Facade
+    Receiver -->|receive mit Handle| Facade
 ```
 
 Das zweite Diagramm zeigt einen typischen Nachrichtenweg. Das Handle wird bei `connect` ausgegeben und bei jedem Aufruf geprüft; die Aufrufer greifen nicht direkt auf Kanal oder Queue zu.
