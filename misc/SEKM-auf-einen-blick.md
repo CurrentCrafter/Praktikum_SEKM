@@ -1,3 +1,4 @@
+
 # SEKM-Praktikum: Überblick
 
 > **Aufgabe:** Entwicklung einer C++-Message-Passing-Komponente (MPK) für ein Embedded-System mit RTOS. Sender übermitteln Nachrichten über Kanäle mit eigener FIFO-Queue an registrierte Empfänger. Alle P1-Anforderungen sind verpflichtend; das Leistungsziel beträgt mindestens 1000 Nachrichten pro Sekunde.
