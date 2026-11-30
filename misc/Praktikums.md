@@ -1,6 +1,6 @@
-logo: SEKM | Praktikum SEKM: Message Passing Komponente mit C++ | Prof. Dr.-Ing. Stefan Kreiser | WS 2026/27
+# Praktikumsblatt: Anforderungsauszug
 
-----
+> Formatierte Markdown-Extraktion aus `sekm-praktikum2026.pdf` (PDF-Seiten 1–6). Die Anforderungen und DIR-Prioritäten sind dem Original entnommen; bei Auslegungsfragen gilt das PDF.
 
 Als Beispiel für eine in verteilten automatisierungstechnischen Softwaresystemen essentielle Middleware sollen Sie eine Message Passing Komponente entwickeln. Die Anforderungen (Design Input Requirements, DIRs) für diese Komponente sind nachfolgend tabellarisch aufgelistet und hinsichtlich ihrer Wichtigkeit für die Komponente priorisiert. Für die Prioritäten gilt:
 
@@ -30,13 +30,10 @@ Das entstehende Designdokument ist Bestandteil Ihres Arbeitsergebnisses.
 
 Feinentwurf, Implementierung und Test erfolgen nach SCRUM, damit Sie möglichst jederzeit über einen lauffähigen Prototypen Ihrer Software und ein aktuelles Projekt-Backlog verfügen. Sie dürfen für diese Schritte KI zur Unterstützung nutzen, wenn Sie nachvollziehbar dokumentieren, wie Sie mit Unterstützung der KI zu Ihrem Ergebnis gelangt sind.
 
-----
 
 <sup>1</sup> Z.B. im Grobdesign, im Feindesign, im Programmcode
 
-| icon: logo Praktikum SEKM: Message Passing Komponente mit C++ | Prof. Dr.-Ing. Stefan Kreiser | WS 2026/27
 
-----
 
 Ihre abschließende Projektmappe soll Folgendes enthalten:
 
@@ -45,11 +42,9 @@ Ihre abschließende Projektmappe soll Folgendes enthalten:
 * Lauffähiger Prototyp (Umsetzung der DIRs soweit zeitlich möglich, Qualität vor Quantität). Dokumentation der mit Unterstützung von KI generierten Anteile des Prototyps (relevante Prompts und deren Ergebnisse, Hinweise zur Verwendung / manuellen Modifikation der Ergebnisse, Dokumentation der Überprüfung der Funktionsfähigkeit der Ergebnisse)
 * Abschlussvortrag zum Projekt.
 
-2
+<!-- Ende der PDF-Seite 2 -->
 
-logo: SEKM | Praktikum SEKM: Message Passing Komponente mit C++ | Prof. Dr.-Ing. Stefan Kreiser | WS 2026/27
 
-----
 
 ## **3 Überblick**
 
@@ -93,11 +88,9 @@ Prinzipbild der MPK mit internen Units
 * Alle eingehenden Nachrichten (Messages) werden von der MPK in einem universellen Systemformat (Transportformat) erwartet, beim Empfang protokolliert, in einer Message Queue gespeichert und, bei Abruf durch den Empfänger, in das spezifisch für den Empfänger aufbereitete Nachrichtenformat umgesetzt.
 * Bei Einrichtung einer Message Queue werden die konfigurierte Anzahl und Länge der Slots berücksichtigt.
 
-3
+<!-- Ende der PDF-Seite 3 -->
 
-logo: SEKM | Praktikum SEKM: Message Passing Komponente mit C++ | Prof. Dr.-Ing. Stefan Kreiser | WS 2026/27
 
-----
 
 ## 4 DIRs
 
@@ -252,11 +245,9 @@ Dateiformat z.B. XML, JSON, Textdatei.</td>
   </tbody>
 </table>
 
-4
+<!-- Ende der PDF-Seite 4 -->
 
-| icon: SEKM logo | Praktikum SEKM: Message Passing Komponente mit C++ | Prof. Dr.-Ing. Stefan Kreiser | WS 2026/27
 
-----
 
 ## **4.3 ConnectUnit**
 
@@ -266,9 +257,8 @@ Dateiformat z.B. XML, JSON, Textdatei.</td>
 
 <table><thead><tr><th>Tag</th><th>prio</th><th>Eigenschaft</th><th>Leistungsdaten</th></tr></thead><tbody><tr><td>R1</td><td>1</td><td>Nachrichten prozessieren</td><td>Nimmt eingehende Nachrichten entgegen, ergänzt die Empfangszeit und setzt konfigurationsabhängig das universelle Systemformat eingehender Nachrichten in das spezifische Nachrichtenformat des Empfängers um.</td></tr><tr><td>R2a</td><td>2</td><td>Nachrichten protokollieren</td><td>Protokolliert eingehende Nachrichten im Urzustand unter Angabe der Empfangszeit und eventueller Ausnahmen (Log-Datei).</td></tr><tr><td>R2b</td><td>2</td><td>Protokoll in Log-Datei speichern</td><td>Textdatei(en), beliebiges Textformat. Protokollgröße begrenzt und konfigurierbar. Bei Erreichen der maximalen Protokollgröße ist der älteste Protokolleintrag zu überschreiben.</td></tr><tr><td>R2c</td><td>3</td><td>Protokoll in Log-Datei speichern</td><td>Dateibasiertes Speichern im XML-Format oder JSON-Format. Dateilänge begrenzt und konfigurierbar. Bei Erreichen der maximalen Dateigröße ist die aktuelle Protokolldatei abzuschließen und die Nachricht in eine neue Datei zu protokollieren. Bei Überschreiten einer maximalen Speicherverwendung für die Protokolle ist die älteste Log-Datei zu löschen.</td></tr><tr><td>R3a</td><td>1</td><td>Nachrichten entnehmen (receive)</td><td>Entnimmt Nachrichten aus der Message Queue des Kanals und übergibt sie dem Empfänger.</td></tr><tr><td>R3b</td><td>1</td><td>Nachrichten entnehmen</td><td>Aktives Warten auf Nachrichten zulassen (NOWAIT, Polling). Der Empfänger prüft den Empfangskanal auf vorhandene Nachrichten und entnimmt die älteste Nachricht. Bei leerem Kanal setzt der Empfänger seine Prozessierung unmittelbar fort.</td></tr><tr><td>R3c</td><td>2</td><td>Nachrichten entnehmen</td><td>Passives Warten auf Nachrichten zulassen (WAIT). Der Empfänger prüft den Empfangskanal auf vorhandene Nachrichten und wartet ohne Verbrauch von Rechenzeit auf den Empfang der nächsten Nachricht. Bei Eintreffen einer Nachricht setzt der Empfänger seine Prozessierung fort.</td></tr><tr><td>R4a</td><td>1</td><td>Nachrichten einstellen (send)</td><td>Stellt Nachrichten in die Message Queue des Empfangskanals ein.</td></tr></tbody></table>
 
-5
+<!-- Ende der PDF-Seite 5 -->
 
-| icon: SEKM logo | Praktikum SEKM: Message Passing Komponente mit C++ | Prof. Dr.-Ing. Stefan Kreiser | WS 2026/27
 
 <table><thead><tr><th>Tag</th><th>prio</th><th>Eigenschaft</th><th>Leistungsdaten</th></tr></thead><tbody><tr><td>R5</td><td>1</td><td>Ausnahmen-behandlung beim Senden</td><td>Einem Sender ist zu signalisieren, ob die Nachricht vollständig in die Message Queue übernommen werden konnte oder nicht. Mindestens folgende Ausnahmen sind zu berücksichtigen: • Message Queue voll (Nachricht nicht übernommen) • Nachricht übernommen, aber auf n Bytes Länge gekürzt</td></tr><tr><td>R6</td><td>1</td><td>Ausnahmen-behandlung beim Empfang</td><td>Dem Empfänger ist zu signalisieren, ob die Nachricht vollständig empfangen wurde oder nicht. Mindestens folgende Ausnahmen sind zu berücksichtigen: • Message Queue leer (keine Nachricht vorhanden) • Nachricht sendeseitig auf n Bytes Länge gekürzt • Nachricht empfangsseitig auf m Bytes Länge gekürzt</td></tr></tbody></table>
 
@@ -322,4 +312,4 @@ Hinweis: Inwieweit die oben unter 4.2 bis 4.5 benannten logischen Teilsysteme in
 
 Berücksichtigen Sie, dass die Software Ihrer Komponente auf einem embedded Computer zum Einsatz kommen soll, der über ein RTOS verfügt und Multithreading unterstützt. Alle Softwareartefakte sollen daher ausschließlich auf Funktionen aus üblichen C/C++ Laufzeitbibliotheken sowie auf Betriebssystemfunktionen beruhen, die üblicherweise in einem RTOS zu erwarten wären, obwohl Sie Implementierung und Test der Komponente auf einem Desktop-Computer durchführen.
 
-6
+<!-- Ende der PDF-Seite 6 -->
