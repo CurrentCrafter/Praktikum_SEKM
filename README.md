@@ -22,9 +22,9 @@ Entwicklung einer Message Passing Komponente (MPK) in C++ als Middleware für ei
 - [Agent-Anweisungen](AGENTS.md): Fork- und Branch-Workflow, Repository-Landkarte und Arbeitsregeln.
 - [SEKM auf einen Blick](misc/SEKM-auf-einen-blick.md): Kurzüberblick und DIR-Index.
 - [Design und Arbeitspakete](misc/SEKM-Design-und-Arbeitspakete.md): Architekturentwurf, Arbeitspakete und DIR-Validierung.
-- [Projekt-Checkliste](misc/ToDo.md): Scrum-inspirierter Ablauf, Arbeitspakete, Verifikations- und Validierungsplan sowie Singleton-Prüfung.
+- [Projekt-Checkliste](misc/ToDo.md): Scrum-inspirierter Ablauf, Arbeitspakete, Verifikations- und Validierungsplan sowie Singleton-Verifikation.
 - [Praktikumsanforderungen](misc/Praktikums.md): Markdown-Extraktion des Praktikumsblatts.
-- [Architekturdiagramme](Architektur/): detaillierter UML-Arbeitsentwurf in Mermaid sowie vollständige und P1-only-Mermaid-Fassungen.
+- [Architektur](Architektur/): [Singleton- und Fassadenentwurf](Architektur/MPK-Singleton-und-Fassade.md) sowie detaillierter, vollständiger und P1-only-Use-Case-Arbeitsentwurf in Mermaid.
 - Originalquelle: `../AAA - Lesung/sekm-praktikum2026.pdf`, PDF-Seiten 1–6.
 
 ## Repository-Workflow

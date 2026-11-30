@@ -125,7 +125,7 @@ Die Arbeitspakete sind ein Planungsgerüst, keine zusätzlichen DIRs. Das Team k
 - [ ] Review-Rückmeldungen und daraus resultierende Änderungen am Backlog dokumentieren.
 - [ ] Im Sprintreview anhand eines lauffähigen Inkrements beurteilen, ob das Szenario erfüllt wird.
 
-## 7. Entwurfsmuster und Singleton-Prüfung
+## 7. Entwurfsmuster und Singleton-Verifikation
 
 Entwurfsmuster sind laut Praktikumsblatt zu kennzeichnen, im Architekturkontext zu erläutern und zu begründen. Für jedes eingesetzte Muster ist eine kurze Entscheidung mit Problem, Kontext, Konsequenzen, DIR-Bezug und Prüfnachweis festzuhalten.
 
@@ -134,16 +134,14 @@ Entwurfsmuster sind laut Praktikumsblatt zu kennzeichnen, im Architekturkontext 
 - [ ] Plattformadapter als Architekturmechanismus begründen und nicht ohne Prüfung als im Kurs behandeltes Muster ausgeben.
 - [ ] Musterzuordnung mit Architekturdiagramm, Arbeitspaket und Tests verknüpfen.
 
-### Singleton: Entscheidung ausdrücklich validieren
+### Singleton: gewählte Entwurfsentscheidung verifizieren
 
-**S3a fordert genau eine MPK pro Softwaresystem. Singleton ist dafür ein möglicher Entwurf, aber selbst keine DIR.** Die Alternative – eine vom Anwendungskompositionspunkt besessene einzelne `MpkHost`-Instanz – ist ebenfalls zu prüfen.
+**Entscheidung:** Die MPK wird als Singleton mit einer schmalen Fassade umgesetzt. S3a fordert genau eine MPK pro Softwaresystem; Singleton ist unsere Entwurfsentscheidung, aber selbst keine DIR. Schnittstelle, Handles und S3b-Austausch sind in [MPK-Singleton-und-Fassade.md](../Architektur/MPK-Singleton-und-Fassade.md) beschrieben.
 
-- [ ] Nachweisen, wo und wie die Produktivintegration genau eine aktive MPK-Instanz sicherstellt.
-- [ ] Globalen Singleton mit explizitem Instanzbesitz vergleichen: Testbarkeit, Initialisierungsreihenfolge, Fehlerbehandlung, Lebensdauer und Ressourcenkontrolle bewerten.
-- [ ] S3b berücksichtigen: prüfen, ob der gewählte Ansatz einen geordneten Austausch im laufenden Betrieb ermöglicht, ohne Nachrichten unkontrolliert zu verlieren.
-- [ ] Teststrategie festlegen: isolierte Tests sollen MPK-Instanzen aufbauen können, ohne einen globalen Zustand zurücksetzen zu müssen.
-- [ ] Entscheidung dokumentieren: Singleton verwenden oder begründet verwerfen; keine Nutzung allein aufgrund des Musternamens.
-- [ ] Bei Verwendung eines Singletons Thread-Sicherheit, Initialisierung, Herunterfahren, Fehlerzustände und Austausch explizit testen.
+- [ ] Nachweisen, dass nebenläufiger Zugriff keine zweite MPK-Instanz erzeugt.
+- [ ] Thread-sichere Initialisierung, Fehlerzustände und kontrolliertes Herunterfahren auf dem Ziel-RTOS prüfen.
+- [ ] Teststrategie festlegen, die globale Zustände isoliert, ohne produktive Mehrfachinstanzen zu erzeugen.
+- [ ] S3b: Generationstausch, Drain, laufende Verbindungen und veraltete Handles testen; Austauschsemantik vor Umsetzung festlegen.
 
 ## 8. Dokumentation und Abschluss
 

@@ -11,7 +11,7 @@ Die MPK stellt eine zentrale Fassade bereit und verwaltet voneinander unabhängi
 | Bereich | Entwurfsentscheidung |
 |---|---|
 | Einstieg | `MpkFacade`: schmale öffentliche Schnittstelle für Init, Connect, Send, Receive und Destroy |
-| Instanz | Eine vom Anwendungskompositionspunkt besessene MPK; kein globaler Singleton als Implementierungszwang |
+| Instanz | Eine zentrale MPK-Fassade als Singleton; Details zu Lebenszyklus, Datenvertrag und Handles siehe [Singleton- und Fassadenentwurf](../Architektur/MPK-Singleton-und-Fassade.md) |
 | Kanal | Eindeutige KID, eigener Zustand, eigene Queue und eigene Synchronisation |
 | Queue | FIFO-Ring; Queue-Speicher bei Initialisierung reservieren, nicht während des Nachrichtenpfads allozieren |
 | Zugriff | Typisierte Verbindungs-Handles mit Sender-/Empfängerrolle; Owner-Registrierung für Unicast |
@@ -101,16 +101,17 @@ Das folgende Mermaid-Klassendiagramm ist der **prüfbare UML-Arbeitsentwurf in M
 classDiagram
 direction LR
 
-class MpkHost {
-  +start(configPath)
-  +replaceWhenReady()
-}
 class MpkFacade {
+  +instance() MpkFacade
   +initialize(configPath)
   +connect(kid, role, identity)
   +send(handle, payload)
   +receive(handle, output, mode)
   +requestDestroy(handle)
+}
+class MpkGeneration {
+  +generationId
+  +state
 }
 class ConfigLoader {
   +load(path) MpkConfig
@@ -176,7 +177,7 @@ class HostTestSyncFake
 class RtosFileAdapter
 class HostTestFileFake
 
-MpkHost *-- "1" MpkFacade : owns active MPK
+MpkFacade *-- "1" MpkGeneration : active generation
 MpkFacade --> ConfigLoader
 MpkFacade --> ChannelRegistry
 MpkFacade --> ChannelFactory
@@ -198,7 +199,7 @@ IFileAccess <|.. HostTestFileFake
 
 ### UML lesen
 
-- `MpkHost` hält im Produktivaufbau genau eine aktive `MpkFacade` (S3a). Der Host ist der Kompositionspunkt; Tests können Module isoliert mit Fakes aufbauen.
+- `MpkFacade` stellt als Singleton die eine produktive MPK-Instanz bereit (S3a). Die öffentliche Fassade bleibt stabil; eine interne Generation kann für einen geordneten Austausch vorbereitet werden. Tests müssen den globalen Zustand kontrolliert isolieren.
 - `ChannelRegistry` ist nur für KID-Suche und Lebenszyklus zuständig. Die Queue-Verarbeitung einer Nachricht läuft danach in der **jeweiligen Kanalinstanz**.
 - `MessageQueue` besitzt ihre Slots. `MessageEnvelope` speichert Transportbytes, Empfangszeit und Trunkierungsmetadaten.
 - `IPlatformSync`, `IClock` und `IFileAccess` sind Nähte zu Plattformfunktionen. Die konkrete RTOS-Implementierung ist ein Adapter, keine zusätzliche Drittanbieter-Abhängigkeit.
@@ -209,7 +210,7 @@ IFileAccess <|.. HostTestFileFake
 
 | ID | Entscheidung | Begründung / betroffene DIRs |
 |---|---|---|
-| **D1 – Fassade & Instanzbesitz** | Anwendung verwendet eine `MpkFacade` über `MpkHost`; kein beliebig globaler Singleton. | Kleine Schnittstelle, kontrollierter Lebenszyklus und testbare Instanzen. S3a. Für S3b kann der Host intern geordnet eine vorbereitete Generation aktivieren. |
+| **D1 – Singleton und Fassade** | `MpkFacade` ist die zentrale, nicht kopierbare Singleton-Instanz; sie bietet Init, Connect, Send, Receive und Zerstörungsanforderung. Kanäle und Queues bleiben verborgen. | Unterstützt S3a und kapselt interne Module. Für S3b bleibt die Fassade stabil und tauscht intern kontrolliert eine vorbereitete Generation aus. Testisolation und Thread-sicherer Lebenszyklus sind explizit zu prüfen. Details: [Singleton- und Fassadenentwurf](../Architektur/MPK-Singleton-und-Fassade.md). |
 | **D2 – Registry und Kanalisolation** | Systemweite KID-Registry; jeder Kanal hat eigene Queue und eigene Queue-Synchronisation. Registry-Sperre nur für Finden/Veröffentlichen/Entfernen, nicht für Nachrichtentransfer. | Eindeutige IDs, Kanalisolation, kein kanalübergreifender Queue-Lock. S2, S4a, S4b, S5a. |
 | **D3 – Handles und Zustandsautomat** | Connect gibt rollenbeschränkte Handles aus. Sender darf senden; registrierter Empfänger darf empfangen; Empfänger oder MPK dürfen Zerstörung anfordern. `Active → Closing → Destroyed`. | Zugriffskontrolle und Drain vor Freigabe. C1, C2a, S5b, S7a. Autorisierung wird als P3-Policy vorbereitet (C3). |
 | **D4 – Vorallokierte FIFO pro Kanal** | Ringpuffer mit `SlotCount` Slots à `SlotLen`; Slots bei Initialisierung reservieren. Send kopiert höchstens `SlotLen` Transportbytes; keine Allokation im normalen Send-/Empfangspfad. | P1-Slotbereich 1 Byte–1 kByte; Queue voll wird explizit gemeldet. S1, S4a, S6, R3a, R3b, R4a, R5, R6, M1, M2a, M2b. |
@@ -299,7 +300,7 @@ Die Prüfkriterien sind **geplante Tests**, keine bereits bestandenen Tests. `D#
 | **Scoped Locking** | Registry und pro-Kanal-Queue | Sperren werden RAII-basiert gelöst; Fehlerpfade lassen Locks nicht versehentlich offen. |
 | Plattformadapter (Architekturmechanismus) | RTOS-Synchronisation, Uhr und Dateizugriff | Plattformabhängige Funktionen bleiben austauschbar und mit Test-Doubles prüfbar. Diese Naht wird nicht ohne weitere Begründung als im Kurs behandeltes Entwurfsmuster klassifiziert. |
 
-**Singleton-Entscheidung:** Ein globales Singleton ist nicht vorausgesetzt. Es kann isolierte Tests und kontrollierten Austausch erschweren. Ein `MpkHost` ist die derzeitige Alternative, um im Produktivaufbau eine aktive MPK-Instanz zu verwalten. Die Entscheidung ist anhand von S3a, S3b, Testbarkeit und Lebenszyklus zu validieren; die Prüfpunkte stehen in [ToDo.md](ToDo.md).
+**Singleton-Entscheidung:** Das Team hat sich für eine Singleton-Fassade entschieden. Singleton ist eine Entwurfsentscheidung, keine zusätzliche DIR. Thread-sichere Initialisierung, kontrollierte Testisolation und Austausch einer internen Generation für S3b bleiben Implementierungs- und Prüfpunkte; Details stehen in [MPK-Singleton-und-Fassade.md](../Architektur/MPK-Singleton-und-Fassade.md).
 
 **Active Object:** Ein Thread pro Kanal wird im Entwurf zunächst vermieden, da dadurch zusätzliche RTOS-Ressourcen gebunden würden. WAIT soll stattdessen mit einer blockierenden Betriebssystemfunktion ohne Polling realisiert werden.
 

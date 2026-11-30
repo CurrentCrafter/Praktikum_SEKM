@@ -26,6 +26,7 @@ Dieses Repository enthält die Dokumentation und Architekturarbeit für das SEKM
 | `misc/SEKM-auf-einen-blick.md` | Kompakter Überblick und DIR-Index |
 | `misc/SEKM-Design-und-Arbeitspakete.md` | Architekturentwurf, Arbeitspakete und DIR-Validierung |
 | `misc/ToDo.md` | Scrum-inspirierte Projekt-Checkliste, Verifikations- und Validierungsplanung, Musterprüfung |
+| `Architektur/MPK-Singleton-und-Fassade.md` | Entwurfsentscheidung zu zentraler MPK-Instanz, öffentlicher Fassade, Handles und Austausch |
 | `Architektur/MPK-Use-Cases.md` | Detaillierter UML-Use-Case-Arbeitsentwurf in Mermaid |
 | `Architektur/SEKM-Use-Cases-Mermaid.md` | Vollständige Use-Case-Übersicht in Mermaid |
 | `Architektur/SEKM-Use-Cases-P1.md` | Use-Case-Diagramm für P1-Anforderungen in Mermaid |
@@ -46,6 +47,6 @@ Dieses Repository enthält die Dokumentation und Architekturarbeit für das SEKM
 - Dokumentation auf Deutsch, sachlich und professionell verfassen. Emojis und selbstreferenzielle oder KI-bezogene Überschriften vermeiden.
 - Fachbegriffe wie MPK, KID, Kanal, Nachricht, Betriebsmittel und Entwurfsmuster konsistent verwenden.
 - Die Kursvorgabe verlangt C++ und ein Embedded-Ziel mit RTOS. Keine schwergewichtigen oder nur für Desktop-Systeme geeigneten Abhängigkeiten einführen, ohne die Zielverträglichkeit zu prüfen.
-- Ein Singleton ist keine DIR. Die Entscheidung ist gegen S3a (eine MPK pro Softwaresystem), S3b (geordneter Austausch), Testbarkeit und expliziten Instanzbesitz abzuwägen und zu dokumentieren.
+- Ein Singleton ist keine DIR. Im aktuellen Entwurf ist eine Singleton-Fassade gewählt; S3a, S3b (geordneter Austausch), Testbarkeit und Lebenszyklus sind in `Architektur/MPK-Singleton-und-Fassade.md` zu begründen und zu verifizieren.
 - Vorhandene Build- und Testkommandos nicht erfinden. Falls Implementierung, Build-System oder Tests ergänzt werden, `README.md` und die Prüfplanung aktualisieren.
 - Bei Dokumentationsänderungen lokale Links und Markdown-Struktur prüfen. Bei Codeänderungen passende Tests ausführen oder nicht ausführbare Prüfungen samt Grund dokumentieren.
