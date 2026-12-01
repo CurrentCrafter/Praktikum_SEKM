@@ -23,6 +23,7 @@ Entwicklung einer Message Passing Komponente (MPK) in C++ als Middleware für ei
 - [SEKM auf einen Blick](misc/SEKM-auf-einen-blick.md): Kurzüberblick und DIR-Index.
 - [Design und Arbeitspakete](misc/SEKM-Design-und-Arbeitspakete.md): Architekturentwurf, Arbeitspakete und DIR-Validierung.
 - [Projekt-Checkliste](misc/ToDo.md): Scrum-inspirierter Ablauf, Arbeitspakete, Verifikations- und Validierungsplan sowie Singleton-Verifikation.
+- [Pattern-Beispiele](Jonathan/README.md): Abstrakte Fabrik, Scoped Locking und Broker mit MPK-Bezug.
 - [Praktikumsanforderungen](misc/Praktikums.md): Markdown-Extraktion des Praktikumsblatts.
 - [Architektur](Architektur/): [Singleton- und Fassadenentwurf](Architektur/MPK-Singleton-und-Fassade.md) sowie detaillierter, vollständiger und P1-only-Use-Case-Arbeitsentwurf in Mermaid.
 - Originalquelle: `../AAA - Lesung/sekm-praktikum2026.pdf`, PDF-Seiten 1–6.

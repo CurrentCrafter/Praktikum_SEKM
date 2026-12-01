@@ -26,6 +26,7 @@ Dieses Repository enthält die Dokumentation und Architekturarbeit für das SEKM
 | `misc/SEKM-auf-einen-blick.md` | Kompakter Überblick und DIR-Index |
 | `misc/SEKM-Design-und-Arbeitspakete.md` | Architekturentwurf, Arbeitspakete und DIR-Validierung |
 | `misc/ToDo.md` | Scrum-inspirierte Projekt-Checkliste, Verifikations- und Validierungsplanung, Musterprüfung |
+| `Jonathan/` | Drei illustrative Pattern-Beispiele mit MPK-Bezug: Abstrakte Fabrik, Scoped Locking und Broker |
 | `Architektur/MPK-Singleton-und-Fassade.md` | Entwurfsentscheidung zu zentraler MPK-Instanz, öffentlicher Fassade, Handles und Austausch |
 | `Architektur/MPK-Use-Cases.md` | Detaillierter UML-Use-Case-Arbeitsentwurf in Mermaid |
 | `Architektur/SEKM-Use-Cases-Mermaid.md` | Vollständige Use-Case-Übersicht in Mermaid |
